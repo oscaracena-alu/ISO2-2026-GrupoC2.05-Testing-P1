@@ -6,7 +6,6 @@ import es.uclm.esi.iso2.parking.exceptions.InvalidTicketException;
 public class Estancia {
     private FechaHora entrada;
     private FechaHora salida;
-    private double costeTotal;
 
     public Estancia(FechaHora entrada, FechaHora salida) throws InvalidTicketException, InvalidStayPeriodException {
         if(entrada == null || salida == null) {
@@ -19,7 +18,6 @@ public class Estancia {
 
         this.entrada = entrada;
         this.salida = salida;
-        this.costeTotal = 0;
     }
 
     //Metodo para calcular el coste total de la estancia aplicando la política de tarificación
@@ -40,7 +38,7 @@ public class Estancia {
             }
         }
 
-        return costeTotal;
+        return coste;
     }
 
     public FechaHora getEntrada() {
@@ -49,9 +47,5 @@ public class Estancia {
 
     public FechaHora getSalida() {
         return salida;
-    }
-
-    public double getCosteTotal() {
-        return costeTotal;
     }
 }
