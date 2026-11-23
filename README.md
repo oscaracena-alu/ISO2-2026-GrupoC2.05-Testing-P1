@@ -30,9 +30,9 @@ De acuerdo con las directrices de la práctica y el modelo colaborativo, el trab
 
 | Fase | Tarea | Rama Git | Responsables |
 | :--- | :--- | :--- | :--- |
-| **Paso 1** | **Implementación del programa** (Maven, lógica de dominio, CLI, desacoplamiento, SOLID) | `develop` | *[Pareja 1]* |
-| **Paso 2** | **Diseño de casos de prueba teóricos** (Clases de equivalencia, límites, MC/DC, combinatoria, informe LaTeX/PDF) | Documentación (`documents/`) | *[Pareja 2]* |
-| **Paso 3** | **Implementación de pruebas en JUnit** (Tests unitarios en `src/test/java`, informes JaCoCo y Surefire, cobertura $\ge 80\%$) | `hotfix` | *[Pareja 3]* |
+| **Paso 1** | **Implementación del programa** (Maven, lógica de dominio, CLI, desacoplamiento, SOLID) | `develop` | **Sub-equipo 1:** Óscar Aceña Herrera y Rodrigo Juanes Díaz-Carralero |
+| **Paso 2** | **Diseño de casos de prueba teóricos** (Clases de equivalencia, límites, MC/DC, combinatoria, informe LaTeX/PDF) | Documentación (`documents/`) | **Sub-equipo 2:** Gabriel Martín García-Aranda y Miguel Ángel León Mata |
+| **Paso 3** | **Implementación de pruebas en JUnit** (Tests unitarios en `src/test/java`, informes JaCoCo y Surefire, cobertura $\ge 80\%$) | `hotfix` | **Sub-equipo 3:** Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime |
 
 > **Nota:** Todos los miembros del Grupo C2.05 participan en el proyecto global rotando sus roles entre los Problemas 1, 2 y 3.
 
