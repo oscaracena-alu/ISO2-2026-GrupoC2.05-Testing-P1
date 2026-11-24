@@ -81,12 +81,33 @@ ISO2-2026-GrupoC2.05-Testing-P1/
 mvn clean compile
 ```
 
-### 2. Ejecución de las pruebas unitarias
+### 2. Ejecución y uso del cliente (CLI)
+
+Tras compilar el proyecto, ejecuta la clase principal `CalculadoraParking`:
+```bash
+java -cp target/classes es.uclm.esi.iso2.parking.ui.CalculadoraParking
+```
+
+El programa solicitará por teclado la fecha y hora de entrada y de salida en formato **`dd/MM/yyyy HH:mm`** (por ejemplo, `24/11/2026 10:00`):
+
+```text
+Bienvenido a la calculadora de parking
+Introduce la fecha y hora de entrada (dd/mm/yyyy hh:mm):
+24/11/2026 10:00
+Introduce la fecha y hora de salida (dd/mm/yyyy hh:mm):
+24/11/2026 11:30
+El coste total de la estancia es: 3.0
+```
+
+- Si el formato de fecha/hora no coincide con `dd/MM/yyyy HH:mm`, se lanzará `DateTimeParseException`.
+- Si la fecha de salida es anterior a la de entrada, se lanzará `InvalidStayPeriodException`.
+
+### 3. Ejecución de las pruebas unitarias
 ```bash
 mvn test
 ```
 
-### 3. Generación del informe de cobertura (JaCoCo)
+### 4. Generación del informe de cobertura (JaCoCo)
 ```bash
 mvn clean verify
 ```
@@ -96,7 +117,7 @@ Los informes generados se encontrarán en:
 
 > 🎯 **Objetivo de cobertura:** Cobertura de código y ramas $\ge 80\%$ en los métodos críticos de negocio.
 
-### 4. Compilación de la memoria técnica en PDF
+### 5. Compilación de la memoria técnica en PDF
 ```bash
 cd documents
 make

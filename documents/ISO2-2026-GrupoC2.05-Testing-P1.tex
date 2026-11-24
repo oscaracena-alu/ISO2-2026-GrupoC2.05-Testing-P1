@@ -200,22 +200,33 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 2: Identificación de las Unidades de Prueba}
 \label{sec:apartado2}
 
-\textit{[Identificar y justificar las unidades de prueba (clases y métodos a probar).]}
+Las unidades de prueba serán las clases del dominio de nuestro problema, incluyéndose el método principal del cálculo del precio de la estancia en el parking así como el constructor de la clase instancia.
 
 \section{Apartado 3: Identificación de Variables}
 \label{sec:apartado3}
 
-\textit{[Identificar las variables que se deben tener en cuenta para probar los métodos de interés incluidos en las unidades de prueba.]}
+Las variables serán: entrada y salida. Sin embargo, la variable relevante para el testing es la diferencia de minutos entre entrada y salida, que será un Integer con un rango de valores supuestamente infinito.
 
 \section{Apartado 4: Identificación de Valores de Prueba}
 \label{sec:apartado4}
 
-\textit{[Identificar los valores de prueba para cada una de las variables anteriores usando las tres técnicas vistas en teoría: clases de equivalencia, teoría de los valores límites y conjetura de errores, especificando cuál ha sido usada en cada caso.]}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{3.5cm}|p{5.5cm}|l|}
+\hline
+\textbf{Parámetros} & \textbf{Clases de equivalencia} & \textbf{Valores} & \textbf{Total Valores} \\
+\hline
+minutos & null, (-inf,0), [0,30], (30,430], (430,+inf) & Clases de equivalencia: null, -2, 3, 40, 500 Valores límites: -1, 0, 1, 30, 31, 430, 431 Conjetura de errores: 2000 & 13 \\
+\hline
+\end{tabular}
+\caption{Tabla de parámetros}
+\label{tab:parametros}
+\end{table}
 
 \section{Apartado 5: Número Máximo Posible de Casos de Prueba (Combinatoria)}
 \label{sec:apartado5}
 
-\textit{[Calcular el número máximo posible de casos de prueba que se podrían generar a partir de los valores de prueba.]}
+Al solo tener una variable relevante, simplemente probaremos los 13 valores que hemos relatado. Esto se dará para las coberturas N-wise, Pair-wise y Each-use.
 
 \section{Apartado 6: Conjunto de Casos de Prueba para Cobertura Each-Use}
 \label{sec:apartado6}
@@ -235,11 +246,11 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 9: Cobertura MC/DC}
 \label{sec:apartado9}
 
-\textit{[Para los trozos de código que incluyan decisiones, proponer el conjunto de casos de prueba para alcanzar cobertura MC/DC.]}
+Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con probar un caso Verdadero y un caso Falso, igual que en la cobertura de decisiones. Para la decisión compuesta D1 (entrada == null || salida == null), necesitamos demostrar que cada condición cambia el resultado por sí sola. Para ello, elegimos las combinaciones (V, F), (F, V) y (F, F). Con la combinación (V,F) y (F,F) demostramos que la condición A es independiente (al cambiar A de V a F, el resultado pasa de V a F). De forma análoga, con (F,V) y (F,F) demostramos la independencia de la condición B. Por tanto, nuestro conjunto de pruebas para MC/DC se reduce a: entrada nula con salida válida, entrada válida con salida nula, y ambas válidas.
 
 \section{Apartado 10: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
 \label{sec:apartado10}
 
-\textit{[Comentar los resultados del número de casos de prueba conseguidos en los apartados 4, 5 y 6: ¿qué podría decirse de la cobertura alcanzada? ¿En qué medida la implementación del programa influye en el diseño e implementación de los casos de prueba?]}
+El número de casos de prueba es similar debido la naturaleza del problema. La cobertura del programa es del 100 por ciento con cualquiera de las estrategias.
 
 \end{document}
