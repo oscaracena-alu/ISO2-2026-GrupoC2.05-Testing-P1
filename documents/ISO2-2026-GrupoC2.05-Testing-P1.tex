@@ -226,12 +226,12 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 2: Identificación de las Unidades de Prueba}
 \label{sec:apartado2}
 
-\textit{Las unidades de prueba serán las clases del dominio de nuestro problema, incluyéndose el método principal del cálculo del precio de la estancia en el parking así como el constructor de la clase instancia.}
+Las unidades de prueba serán las clases del dominio de nuestro problema, incluyéndose el método principal del cálculo del precio de la estancia en el parking así como el constructor de la clase instancia.
 
 \section{Apartado 3: Identificación de Variables}
 \label{sec:apartado3}
 
-\textit{Las variables serán: entrada y salida. Sin embargo, la variable relevante para el testing es la diferencia de minutos entre entrada y salida, que será un Integer con un rango de valores supuestamente infinito.}
+Las variables serán: entrada y salida. Sin embargo, la variable relevante para el testing es la diferencia de minutos entre entrada y salida, que será un Integer con un rango de valores supuestamente infinito.
 
 \section{Apartado 4: Identificación de Valores de Prueba}
 \label{sec:apartado4}
@@ -242,7 +242,7 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \hline
 \textbf{Parámetros} & \textbf{Clases de equivalencia} & \textbf{Valores} & \textbf{Total Valores} \\
 \hline
-\textit{minutos} & \textit{null, (-inf,0), [0,30], (30,430], (430,+inf)} & \textit{Clases de equivalencia: null, -2, 3, 40, 500 Valores límites: -1, 0, 1, 30, 31, 430, 431 Conjetura de errores: 2000} & \textit{13} \\
+minutos & null, (-inf,0), [0,30], (30,430], (430,+inf) & Clases de equivalencia: null, -2, 3, 40, 500 Valores límites: -1, 0, 1, 30, 31, 430, 431 Conjetura de errores: 2000 & 13 \\
 \hline
 \end{tabular}
 \caption{Tabla de parámetros}
@@ -252,7 +252,10 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 5: Número de Casos de Prueba}
 \label{sec:apartado5}
 
-\textit{Al solo tener una variable relevante, simplemente probaremos los 13 valores que hemos relatado. Esto se dará para las coberturas N-wise, Pair-wise y Each-use.}
+Al solo tener una variable relevante, simplemente probaremos los 13 valores que hemos relatado. Esto se dará para las coberturas N-wise, Pair-wise y Each-use.
+
+\section{Apartado 6: Conjunto de Casos de Prueba para Cobertura Each-Use}
+\label{sec:apartado6}
 
 \section{Apartado 6: Cobertura de Decisiones}
 \label{sec:apartado8}
@@ -318,11 +321,11 @@ minutos & F & F & minutos = 60 (coste 1,5 $\leq$ tope 20) \\
 \section{Apartado 7: Cobertura MC/DC}
 \label{sec:apartado9}
 
-\textit{Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con probar un caso Verdadero y un caso Falso, igual que en la cobertura de decisiones. Para la decisión compuesta D1 (entrada == null || salida == null), necesitamos demostrar que cada condición cambia el resultado por sí sola. Para ello, elegimos las combinaciones (V, F), (F, V) y (F, F). Con la combinación (V,F) y (F,F) demostramos que la condición A es independiente (al cambiar A de V a F, el resultado pasa de V a F). De forma análoga, con (F,V) y (F,F) demostramos la independencia de la condición B. Por tanto, nuestro conjunto de pruebas para MC/DC se reduce a: entrada nula con salida válida, entrada válida con salida nula, y ambas válidas.}
+Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con probar un caso Verdadero y un caso Falso, igual que en la cobertura de decisiones. Para la decisión compuesta D1 (entrada == null || salida == null), necesitamos demostrar que cada condición cambia el resultado por sí sola. Para ello, elegimos las combinaciones (V, F), (F, V) y (F, F). Con la combinación (V,F) y (F,F) demostramos que la condición A es independiente (al cambiar A de V a F, el resultado pasa de V a F). De forma análoga, con (F,V) y (F,F) demostramos la independencia de la condición B. Por tanto, nuestro conjunto de pruebas para MC/DC se reduce a: entrada nula con salida válida, entrada válida con salida nula, y ambas válidas.
 
 \section{Apartado 8: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
 \label{sec:apartado10}
 
-\textit{El número de casos de prueba es similar debido la naturaleza del problema. La cobertura del programa es del 100 por ciento con cualquiera de las estrategias.}
+El número de casos de prueba es similar debido la naturaleza del problema. La cobertura del programa es del 100 por ciento con cualquiera de las estrategias.
 
 \end{document}
