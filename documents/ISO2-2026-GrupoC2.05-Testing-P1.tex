@@ -191,10 +191,36 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
 \label{sec:apartado1}
 
-\textit{[Escribir aquí el pseudocódigo correspondiente al método o a los métodos identificados.]}
-
 \begin{lstlisting}[caption={Pseudocódigo del método bajo prueba}, label={lst:pseudocodigo}]
-// TODO: Incluir pseudocodigo
+    constructor Estancia(fechaEntrada, fechaSalida):
+        si fechaEntrada es nula o fechaSalida es nula:
+            lanzar Excepcion("Fecha de entrada o salida no puede ser nula")
+        
+        si fechaSalida < fechaEntrada:
+            lanzar Excepcion("Fecha de salida no puede ser anterior a la de entrada")
+        
+        this.fechaEntrada = fechaEntrada
+        this.fechaSalida = fechaSalida
+    fin_constructor
+
+    calcularCosteEstancia(fechaEntrada, fechaSalida):
+        duracion = fechaSalida - fechaEntrada
+        minutosTotales = convertirADuracionEnMinutos(duracion)
+        
+        si minutosTotales <= 30:
+            coste = 0.0
+        
+        sino
+            minutosFacturables = minutosTotales - 30
+            coste = minutosFacturables * 0.05
+            dias = minutosTotales / (24 * 60)
+            costeMaximo = dias * 20.0
+
+            si coste > costeMaximo:
+                coste = costeMaximo
+        
+        return coste
+    fin_calcularCosteEstancia
 \end{lstlisting}
 
 \section{Apartado 2: Identificación de las Unidades de Prueba}
