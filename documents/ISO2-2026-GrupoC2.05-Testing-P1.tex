@@ -76,7 +76,19 @@
     frame=single,
     rulecolor=\color{gray!40},
     tabsize=2,
-    captionpos=b
+    captionpos=b,
+    backgroundcolor=\color{gray!4}
+}
+
+% Definición de lenguaje para pseudocódigo en español
+\lstdefinelanguage{Pseudocodigo}{
+    morekeywords=[1]{CONSTRUCTOR,FUNCION,SI,ENTONCES,SINO,FIN,LANZAR,DEVOLVER,Y,O,ES},
+    morekeywords=[2]{FechaHora,ENTERO,REAL,InvalidTicketException,InvalidStayPeriodException,NULO,TECHO},
+    keywordstyle=[1]\bfseries\color{blue!70!black},
+    keywordstyle=[2]\bfseries\color{teal!60!black},
+    sensitive=true,
+    morecomment=[l]{//},
+    morestring=[b]"
 }
 
 % --- Hiperenlaces ---
@@ -97,6 +109,7 @@
 \fancyhead[R]{\small \textit{\codigoGrupo{} --- Problema \numProblema}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
+\setcounter{secnumdepth}{0}
 
 % =========================================================================
 % PORTADA
@@ -191,36 +204,36 @@ Se trata de escribir y probar un método que, aceptando dos objetos de tipo fech
 \section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
 \label{sec:apartado1}
 
-\begin{lstlisting}[caption={Pseudocódigo del método bajo prueba}, label={lst:pseudocodigo}]
-    constructor Estancia(fechaEntrada, fechaSalida):
-        si fechaEntrada es nula o fechaSalida es nula:
-            lanzar Excepcion("Fecha de entrada o salida no puede ser nula")
-        
-        si fechaSalida < fechaEntrada:
-            lanzar Excepcion("Fecha de salida no puede ser anterior a la de entrada")
-        
-        this.fechaEntrada = fechaEntrada
-        this.fechaSalida = fechaSalida
-    fin_constructor
+\begin{lstlisting}[language=Pseudocodigo, basicstyle=\footnotesize\ttfamily, caption={Pseudocódigo del constructor y método \texttt{calcularCosteTotal}}, label={lst:pseudocodigo}]
+CONSTRUCTOR Estancia(entrada : FechaHora, salida : FechaHora)
+  SI entrada = NULO O salida = NULO ENTONCES
+    LANZAR InvalidTicketException("La entrada y la salida no pueden ser nulas")
+  FIN SI
+  SI entrada.getFecha().isAfter(salida.getFecha()) ENTONCES
+    LANZAR InvalidStayPeriodException("La salida debe ser posterior a la entrada")
+  FIN SI
+  this.entrada <- entrada
+  this.salida <- salida
+FIN CONSTRUCTOR
 
-    calcularCosteEstancia(fechaEntrada, fechaSalida):
-        duracion = fechaSalida - fechaEntrada
-        minutosTotales = convertirADuracionEnMinutos(duracion)
-        
-        si minutosTotales <= 30:
-            coste = 0.0
-        
-        sino
-            minutosFacturables = minutosTotales - 30
-            coste = minutosFacturables * 0.05
-            dias = minutosTotales / (24 * 60)
-            costeMaximo = dias * 20.0
+FUNCION calcularCosteTotal(entrada : FechaHora, salida : FechaHora) : REAL
+  coste <- 0.0
+  minutos <- salida.getTime() - entrada.getTime()
 
-            si coste > costeMaximo:
-                coste = costeMaximo
-        
-        return coste
-    fin_calcularCosteEstancia
+  SI minutos <= 30 ENTONCES
+    coste <- 0.0
+  SINO
+    minutosFacturables <- minutos - 30
+    coste <- minutosFacturables * 0.05
+    dias <- TECHO(minutos / (24.0 * 60.0))
+    costeMaximo <- dias * 20.0
+    SI coste > costeMaximo ENTONCES
+      coste <- costeMaximo
+    FIN SI
+  FIN SI
+
+  DEVOLVER coste
+FIN FUNCION
 \end{lstlisting}
 
 \section{Apartado 2: Identificación de las Unidades de Prueba}
