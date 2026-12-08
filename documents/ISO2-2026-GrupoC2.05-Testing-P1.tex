@@ -267,11 +267,8 @@ minutos & null, (-inf,0), [0,30], (30,430], (430,+inf) & Clases de equivalencia:
 
 Al solo tener una variable relevante, simplemente probaremos los 13 valores que hemos relatado. Esto se dará para las coberturas N-wise, Pair-wise y Each-use.
 
-\section{Apartado 6: Conjunto de Casos de Prueba para Cobertura Each-Use}
-\label{sec:apartado6}
-
 \section{Apartado 6: Cobertura de Decisiones}
-\label{sec:apartado8}
+\label{sec:apartado6}
 
 % ============ D1: entrada == null || salida == null ============
 \begin{table}[H]
@@ -332,12 +329,12 @@ minutos & F & F & minutos = 60 (coste 1,5 $\leq$ tope 20) \\
 \end{table}
 
 \section{Apartado 7: Cobertura MC/DC}
-\label{sec:apartado9}
+\label{sec:apartado7}
 
 Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con probar un caso Verdadero y un caso Falso, igual que en la cobertura de decisiones. Para la decisión compuesta D1 (entrada == null || salida == null), necesitamos demostrar que cada condición cambia el resultado por sí sola. Para ello, elegimos las combinaciones (V, F), (F, V) y (F, F). Con la combinación (V,F) y (F,F) demostramos que la condición A es independiente (al cambiar A de V a F, el resultado pasa de V a F). De forma análoga, con (F,V) y (F,F) demostramos la independencia de la condición B. Por tanto, nuestro conjunto de pruebas para MC/DC se reduce a: entrada nula con salida válida, entrada válida con salida nula, y ambas válidas.
 
 \section{Apartado 8: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
-\label{sec:apartado10}
+\label{sec:apartado8}
 
 El número de casos de prueba es similar debido la naturaleza del problema. La cobertura del programa es del 100 por ciento con cualquiera de las estrategias.
 
