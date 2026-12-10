@@ -3,6 +3,8 @@ package es.uclm.esi.iso2.parking.domain;
 import es.uclm.esi.iso2.parking.exceptions.InvalidStayPeriodException;
 import es.uclm.esi.iso2.parking.exceptions.InvalidTicketException;
 
+import java.time.Duration;
+
 public class Estancia {
     private FechaHora entrada;
     private FechaHora salida;
@@ -23,15 +25,15 @@ public class Estancia {
     //Metodo para calcular el coste total de la estancia aplicando la política de tarificación
     public double calcularCosteTotal(FechaHora entrada, FechaHora salida) {
         double coste = 0;
-        int minutos = salida.getTime() - entrada.getTime();
+        long minutos = Duration.between(entrada.getFecha(), salida.getFecha()).toMinutes();
 
         if(minutos <= 30) {
             coste = 0;
         } else {
-            int minutosFacrurables = minutos - 30;
-            coste = minutosFacrurables * 0.05;
-            int dias = (int) Math.ceil((double) minutos / (24 * 60));
-            int costeMaximo = dias * 20;
+            long minutosFacturables = minutos - 30;
+            coste = minutosFacturables * 0.05;
+            double dias = Math.ceil((double) minutos / (24 * 60));
+            double costeMaximo = dias * 20;
 
             if(coste > costeMaximo) {
                 coste = costeMaximo;
