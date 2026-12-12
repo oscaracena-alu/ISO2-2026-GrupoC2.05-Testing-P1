@@ -138,13 +138,13 @@
         \centering
         \textbf{Equipo de Trabajo (\codigoGrupo):}\\[0.4cm]
         \begin{tabular}{c}
-            Óscar Aceña Herrera \\
-            Rodrigo Juanes Díaz-Carralero \\
-            Rubén León Castellanos \\
-            Miguel Ángel León Mata \\
-            Gabriel Martín García-Aranda \\
-            Pedro Molero Arenas \\
-            Javier Prieto Jaime \\
+            Óscar Aceña Herrera (\texttt{@oscaracena-alu}) \\
+            Rodrigo Juanes Díaz-Carralero (\texttt{@Rodrigo-Juanes}) \\
+            Rubén León Castellanos (\texttt{@Ruben179}) \\
+            Miguel Ángel León Mata (\texttt{@Miguel-Angel-14}) \\
+            Gabriel Martín García-Aranda (\texttt{@GabrielM67}) \\
+            Pedro Molero Arenas (\texttt{@pedro-molero}) \\
+            Javier Prieto Jaime (\texttt{@JaviP19}) \\
         \end{tabular}
     \end{minipage}
 
@@ -239,15 +239,31 @@ FIN FUNCION
 \section{Apartado 2: Identificación de las Unidades de Prueba}
 \label{sec:apartado2}
 
-Las unidades de prueba serán las clases del dominio de nuestro problema, incluyéndose el método principal del cálculo del precio de la estancia en el parking así como el constructor de la clase instancia.
+La arquitectura del programa desacopla la lógica de dominio, el manejo de errores y la interfaz de línea de comandos en tres paquetes bajo \texttt{es.uclm.esi.iso2.parking}:
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Dominio (\texttt{domain}):} \texttt{FechaHora} encapsula el instante temporal de entrada o salida, mientras que \texttt{Estancia} modela la estancia en el aparcamiento. Su constructor realiza las comprobaciones de nulidad (lanzando \texttt{InvalidTicketException}) y de orden cronológico (lanzando \texttt{InvalidStayPeriodException}), garantizando la integridad del objeto desde su creación. El método \texttt{calcularCosteTotal(FechaHora, FechaHora)} implementa la política de tarificación (30 minutos gratuitos, 0,05~\euro{}/minuto y tope diario de 20~\euro{}).
+    \item \textbf{Excepciones (\texttt{exceptions}):} \texttt{InvalidTicketException} (tickets nulos) e \texttt{InvalidStayPeriodException} (fecha de salida anterior a la de entrada).
+    \item \textbf{Interfaz de usuario (\texttt{ui}):} \texttt{CalculadoraParking} gestiona la entrada por teclado y la salida por pantalla sin mezclar reglas de negocio.
+\end{itemize}
+
+Por tanto, las unidades principales bajo prueba unitaria son el constructor de \texttt{Estancia}, el método \texttt{calcularCosteTotal} y las validaciones de \texttt{FechaHora}.
 
 \section{Apartado 3: Identificación de Variables}
 \label{sec:apartado3}
 
-Las variables serán: entrada y salida. Sin embargo, la variable relevante para el testing es la diferencia de minutos entre entrada y salida, que será un Integer con un rango de valores supuestamente infinito.
+Las entradas directas del sistema son los objetos \texttt{entrada} y \texttt{salida} de tipo \texttt{FechaHora}. No obstante, una vez superadas las validaciones de nulidad y orden temporal, la variable relevante que gobierna todas las ramas de tarificación es la diferencia temporal en \texttt{minutos} entre la salida y la entrada (\texttt{Duration.between(...).toMinutes()}), un entero cuyo dominio válido abarca $[0, +\infty)$ y cuyo dominio inválido corresponde a $(-\infty, 0)$.
 
 \section{Apartado 4: Identificación de Valores de Prueba}
 \label{sec:apartado4}
+
+Para diseñar los valores de prueba de forma sistemática se combinan tres técnicas:
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Particiones de equivalencia:} se distinguen la entrada nula (\texttt{null}), estancias cronológicamente inválidas $(-\infty, 0)$, la franja gratuita inicial $[0, 30]$, la franja de tarificación lineal del primer día $(30, 430]$ —ya que a 0,05~\euro{}/min se alcanzan los 20~\euro{} de tope tras 400 minutos facturables, es decir, $30 + 400 = 430$ minutos totales— y la franja sujeta al tope diario $(430, +\infty)$.
+    \item \textbf{Análisis de Valores Límite (AVL):} se seleccionan exactamente los bordes de cambio de comportamiento: \texttt{-1} (mínimo negativo inválido), \texttt{0} y \texttt{1} (inicio de estancia válida), \texttt{30} y \texttt{31} (transición entre tarifa gratuita y primer minuto facturable), y \texttt{430} y \texttt{431} (transición entre tarifa lineal y aplicación del tope máximo de 20~\euro{}).
+    \item \textbf{Conjetura de errores:} se añade un valor de larga duración (\texttt{2000} minutos, superior a 24 horas) para comprobar el cálculo multi-día mediante \texttt{Math.ceil}.
+\end{itemize}
 
 \begin{table}[h]
 \centering
@@ -265,10 +281,12 @@ minutos & null, (-inf,0), [0,30], (30,430], (430,+inf) & Clases de equivalencia:
 \section{Apartado 5: Número de Casos de Prueba}
 \label{sec:apartado5}
 
-Al solo tener una variable relevante, simplemente probaremos los 13 valores que hemos relatado. Esto se dará para las coberturas N-wise, Pair-wise y Each-use.
+Al depender la lógica de tarificación de una única variable derivada (\texttt{minutos}) más la comprobación de nulidad de las referencias, los criterios combinatorios (\textit{Each-Use}, \textit{Pairwise} y \textit{N-wise}) colapsan en el mismo conjunto mínimo de \textbf{13 casos de prueba}, cubriendo todos los valores representativos, límites y de error definidos en el apartado anterior.
 
 \section{Apartado 6: Cobertura de Decisiones}
 \label{sec:apartado6}
+
+Para garantizar una cobertura del 100\,\% de decisiones, cada expresión booleana del constructor y de \texttt{calcularCosteTotal} debe evaluarse al menos una vez a verdadero (\texttt{V}) y otra a falso (\texttt{F}): \texttt{D1} controla las referencias nulas en el constructor, \texttt{D2} verifica que la salida no sea anterior a la entrada, \texttt{D3} separa la franja gratuita de la facturable, y \texttt{D4} determina si se aplica el tope máximo diario. A continuación se detallan sus tablas lógicas y los valores concretos asignados:
 
 % ============ D1: entrada == null || salida == null ============
 \begin{table}[H]
@@ -336,6 +354,35 @@ Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con p
 \section{Apartado 8: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
 \label{sec:apartado8}
 
-El número de casos de prueba es similar debido la naturaleza del problema. La cobertura del programa es del 100 por ciento con cualquiera de las estrategias.
+Debido a la estructura del problema, en el que la lógica depende de una sola variable temporal derivada tras validar las fechas en el constructor, el número de casos de prueba coincide entre estrategias (13 casos principales en \texttt{EstanciaTest}, complementados con pruebas unitarias en \texttt{FechaHoraTest} y \texttt{CalculadoraParkingTest}).
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Resultados de Surefire:} 15 pruebas ejecutadas (13 en \texttt{EstanciaTest}, 1 en \texttt{FechaHoraTest} y 1 en \texttt{CalculadoraParkingTest}), 15 superadas, 0 fallos, 0 errores y 0 omitidas.
+    \item \textbf{Cobertura medida por JaCoCo (\texttt{mvn clean verify}):}
+    \begin{itemize}[itemsep=1pt]
+        \item \texttt{domain.Estancia}: 78/78 instrucciones (100\,\%), 10/10 ramas (100\,\%), 21/21 líneas (100\,\%), 4/4 métodos (100\,\%).
+        \item \texttt{domain.FechaHora}: 19/19 instrucciones (100\,\%), 5/5 líneas (100\,\%), 3/3 métodos (100\,\%).
+        \item \texttt{exceptions.*} (\texttt{InvalidTicketException}, \texttt{InvalidStayPeriodException}): 8/8 instrucciones (100\,\%), 4/4 líneas (100\,\%), 2/2 métodos (100\,\%).
+        \item \texttt{ui.CalculadoraParking}: 57/60 instrucciones (95,0\,\%), 14/15 líneas (93,3\,\%), 2/3 métodos (66,7\,\%).
+        \item \textbf{Total del proyecto:} 162/165 instrucciones (98,2\,\%), 10/10 ramas (100\,\%), 44/45 líneas (97,8\,\%), 11/12 métodos (91,7\,\%).
+    \end{itemize}
+    \item \textbf{Influencia de la implementación en las pruebas:} Al encapsular las comprobaciones de nulidad y de periodo inválido en el constructor de \texttt{Estancia}, los casos de prueba negativos verifican el lanzamiento de las excepciones al instanciar el objeto, mientras que los casos positivos ejercitan \texttt{calcularCosteTotal} asumiendo invariantes válidos.
+\end{itemize}
+
+\section{Uso de Inteligencia Artificial}
+\label{sec:uso-ia}
+
+Durante la resolución del Problema~1 se emplearon herramientas de Inteligencia Artificial bajo un enfoque supervisado (\textit{Man-in-the-Loop}):
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Modelos y herramientas:} \textbf{Antigravity (Gemini 4 Hydrogen)} en el entorno de desarrollo (Sub-equipo~1) y asistentes \textbf{Claude} y \textbf{ChatGPT} (Sub-equipos~2 y~3). Todos ellos son servicios en la nube, sin ejecución ni cuantización local.
+    \item \textbf{Metodología de trabajo:} Para cada tarea se solicitó primero una propuesta para validar su encaje con el enunciado y las suposiciones antes de escribir código o documentación; tras revisar y ajustar los criterios, la IA asistió en la generación y el equipo validó finalmente la compilación, las pruebas y los resultados esperados.
+    \item \textbf{Intervención por paso:}
+    \begin{itemize}[itemsep=1pt]
+        \item \textit{Paso 1 (Implementación en Maven):} Asistencia en la estructura del proyecto, clases de dominio y manejo de excepciones (Antigravity / Gemini 4 Hydrogen), revisada por el equipo.
+        \item \textit{Paso 2 (Diseño de casos de prueba y memoria):} Apoyo en la redacción en \LaTeX{}, estructuración de particiones/valores límite y tablas lógicas (Claude / ChatGPT), con validación humana frente al enunciado.
+        \item \textit{Paso 3 (Tests JUnit y JaCoCo):} Apoyo en la generación de pruebas unitarias parametrizadas y verificación de cobertura (Claude / ChatGPT), validadas mediante \texttt{mvn clean verify}.
+    \end{itemize}
+\end{itemize}
 
 \end{document}
