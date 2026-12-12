@@ -1,0 +1,388 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================================
+% CONFIGURACIÓN DEL PROBLEMA Y GRUPO (Adaptable para Problemas 1, 2 y 3)
+% =========================================================================
+\newcommand{\numProblema}{1}
+\newcommand{\nombreProblema}{Cálculo del Coste de Estancia en Aparcamiento}
+\newcommand{\codigoGrupo}{Grupo C2.05}
+\newcommand{\nombreDocumento}{ISO2-2026-GrupoC2.05-Testing-P\numProblema.pdf}
+
+% --- Paquetes de configuración regional y tipográfica ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{carlito.sty}{
+    \usepackage{carlito}
+}{
+    \usepackage{lmodern}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% Personalización de términos en español
+\renewcommand{\contentsname}{Índice de Contenidos}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\appendixname}{Anexo}
+
+% --- Geometría de página y maquetación ---
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{enumitem}
+\onehalfspacing
+
+% --- Tablas, matemáticas y gráficos ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{eurosym}
+\usepackage{listings}
+
+% Configuración básica de listings para código / pseudocódigo con soporte UTF-8
+\lstset{
+    inputencoding=utf8,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1
+        {é}{{\'e}}1
+        {í}{{\'i}}1
+        {ó}{{\'o}}1
+        {ú}{{\'u}}1
+        {Á}{{\'A}}1
+        {É}{{\'E}}1
+        {Í}{{\'I}}1
+        {Ó}{{\'O}}1
+        {Ú}{{\'U}}1
+        {ñ}{{\~n}}1
+        {Ñ}{{\~N}}1
+        {¿}{{?`}}1
+        {¡}{{!`}}1,
+    basicstyle=\small\ttfamily,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{green!50!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    tabsize=2,
+    captionpos=b,
+    backgroundcolor=\color{gray!4}
+}
+
+% Definición de lenguaje para pseudocódigo en español
+\lstdefinelanguage{Pseudocodigo}{
+    morekeywords=[1]{CONSTRUCTOR,FUNCION,SI,ENTONCES,SINO,FIN,LANZAR,DEVOLVER,Y,O,ES},
+    morekeywords=[2]{FechaHora,ENTERO,REAL,InvalidTicketException,InvalidStayPeriodException,NULO,TECHO},
+    keywordstyle=[1]\bfseries\color{blue!70!black},
+    keywordstyle=[2]\bfseries\color{teal!60!black},
+    sensitive=true,
+    morecomment=[l]{//},
+    morestring=[b]"
+}
+
+% --- Hiperenlaces ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdfauthor={\codigoGrupo},
+    pdftitle={Segundo Ejercicio de Teoría - Problema \numProblema{} (ISO II)}
+}
+
+% --- Encabezados y pies de página ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{Ingeniería del Software II --- Curso 2026/2027}}
+\fancyhead[R]{\small \textit{\codigoGrupo{} --- Problema \numProblema}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\setcounter{secnumdepth}{0}
+
+% =========================================================================
+% PORTADA
+% =========================================================================
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large \textbf{UNIVERSIDAD DE CASTILLA-LA MANCHA}}\\[0.3cm]
+    {\large Escuela Superior de Informática de Ciudad Real}\\[0.2cm]
+    {\large Grado en Ingeniería Informática}\\[2.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{SEGUNDO EJERCICIO DE TEORÍA: TESTING}}\\[0.3cm]
+    {\Large \textbf{Problema \numProblema: \nombreProblema}}\\[0.5cm]
+    \rule{\linewidth}{1.2pt}\\[1.5cm]
+
+    {\large \textbf{Asignatura:}} Ingeniería del Software II (Curso 2026/2027)\\[0.3cm]
+    {\large \textbf{Documento:}} \texttt{\nombreDocumento}\\[0.3cm]
+    {\large \textbf{Grupo de Prácticas:}} \texttt{\codigoGrupo}\\[2.0cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \textbf{Equipo de Trabajo (\codigoGrupo):}\\[0.4cm]
+        \begin{tabular}{c}
+            Óscar Aceña Herrera (\texttt{@oscaracena-alu}) \\
+            Rodrigo Juanes Díaz-Carralero (\texttt{@Rodrigo-Juanes}) \\
+            Rubén León Castellanos (\texttt{@Ruben179}) \\
+            Miguel Ángel León Mata (\texttt{@Miguel-Angel-14}) \\
+            Gabriel Martín García-Aranda (\texttt{@GabrielM67}) \\
+            Pedro Molero Arenas (\texttt{@pedro-molero}) \\
+            Javier Prieto Jaime (\texttt{@JaviP19}) \\
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    \vspace*{1.0cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+% =========================================================================
+% DISTRIBUCIÓN DEL TRABAJO POR PAREJAS
+% =========================================================================
+\section*{Organización y Distribución del Trabajo}
+\addcontentsline{toc}{section}{Organización y Distribución del Trabajo}
+
+\begin{table}[h!]
+    \centering
+    \caption{Reparto de responsabilidades para el Problema \numProblema.}
+    \label{tab:reparto-parejas}
+    \vspace{0.2cm}
+    \begin{tabularx}{\textwidth}{lp{6.0cm}X}
+        \toprule
+        \textbf{Fase / Paso} & \textbf{Descripción de la Tarea} & \textbf{Responsables} \\
+        \midrule
+        \textbf{Paso 1} & Implementación del programa en Maven (rama \texttt{develop}). & \textbf{Sub-equipo 1:} Óscar Aceña Herrera y Rodrigo Juanes Díaz-Carralero \\
+        \midrule
+        \textbf{Paso 2} & Diseño formal de casos de prueba teóricos y redacción de la memoria. & \textbf{Sub-equipo 2:} Gabriel Martín García-Aranda y Miguel Ángel León Mata \\
+        \midrule
+        \textbf{Paso 3} & Implementación de pruebas en JUnit (rama \texttt{hotfix}) y cobertura JaCoCo. & \textbf{Sub-equipo 3:} Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =========================================================================
+% ENUNCIADO DEL PROBLEMA
+% =========================================================================
+\section{Descripción del Problema (ET.02.02 Primer Problema)}
+\label{sec:descripcion}
+
+Se trata de escribir y probar un método que, aceptando dos objetos de tipo fecha/hora (representando el ticket de entrada y el de salida de un aparcamiento), devuelva el coste total de la estancia. En caso de que la fecha de salida sea anterior a la de entrada, o se pasen objetos nulos, se tiene que lanzar una excepción que indique esta situación. Valore la posibilidad de realizar estas comprobaciones a nivel de constructor, usando los métodos que aseguran el encapsulamiento. Además, complete lo que se necesite para incluir los siguientes aspectos:
+
+\begin{itemize}
+    \item La interfaz de usuario será en línea de comandos. Desarrolle un componente con clases y métodos específicos para leer datos de teclado y escribir en pantalla.
+    \item Las reglas de negocio estipulan que los primeros 30 minutos son gratuitos. A partir de ahí, se cobra a 0,05~\euro{} el minuto, con un tope máximo diario de 20~\euro{}.
+    \item Utilice excepciones para controlar el flujo del programa donde sea necesario.
+    \item No acople las clases de la lógica de dominio con la interfaz de usuario.
+\end{itemize}
+
+% =========================================================================
+% APARTADOS DE LA SECCIÓN ET.02.01
+% =========================================================================
+
+\section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
+\label{sec:apartado1}
+
+\begin{lstlisting}[language=Pseudocodigo, basicstyle=\footnotesize\ttfamily, caption={Pseudocódigo del constructor y método \texttt{calcularCosteTotal}}, label={lst:pseudocodigo}]
+CONSTRUCTOR Estancia(entrada : FechaHora, salida : FechaHora)
+  SI entrada = NULO O salida = NULO ENTONCES
+    LANZAR InvalidTicketException("La entrada y la salida no pueden ser nulas")
+  FIN SI
+  SI entrada.getFecha().isAfter(salida.getFecha()) ENTONCES
+    LANZAR InvalidStayPeriodException("La salida debe ser posterior a la entrada")
+  FIN SI
+  this.entrada <- entrada
+  this.salida <- salida
+FIN CONSTRUCTOR
+
+FUNCION calcularCosteTotal(entrada : FechaHora, salida : FechaHora) : REAL
+  coste <- 0.0
+  minutos <- salida.getTime() - entrada.getTime()
+
+  SI minutos <= 30 ENTONCES
+    coste <- 0.0
+  SINO
+    minutosFacturables <- minutos - 30
+    coste <- minutosFacturables * 0.05
+    dias <- TECHO(minutos / (24.0 * 60.0))
+    costeMaximo <- dias * 20.0
+    SI coste > costeMaximo ENTONCES
+      coste <- costeMaximo
+    FIN SI
+  FIN SI
+
+  DEVOLVER coste
+FIN FUNCION
+\end{lstlisting}
+
+\section{Apartado 2: Identificación de las Unidades de Prueba}
+\label{sec:apartado2}
+
+La arquitectura del programa desacopla la lógica de dominio, el manejo de errores y la interfaz de línea de comandos en tres paquetes bajo \texttt{es.uclm.esi.iso2.parking}:
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Dominio (\texttt{domain}):} \texttt{FechaHora} encapsula el instante temporal de entrada o salida, mientras que \texttt{Estancia} modela la estancia en el aparcamiento. Su constructor realiza las comprobaciones de nulidad (lanzando \texttt{InvalidTicketException}) y de orden cronológico (lanzando \texttt{InvalidStayPeriodException}), garantizando la integridad del objeto desde su creación. El método \texttt{calcularCosteTotal(FechaHora, FechaHora)} implementa la política de tarificación (30 minutos gratuitos, 0,05~\euro{}/minuto y tope diario de 20~\euro{}).
+    \item \textbf{Excepciones (\texttt{exceptions}):} \texttt{InvalidTicketException} (tickets nulos) e \texttt{InvalidStayPeriodException} (fecha de salida anterior a la de entrada).
+    \item \textbf{Interfaz de usuario (\texttt{ui}):} \texttt{CalculadoraParking} gestiona la entrada por teclado y la salida por pantalla sin mezclar reglas de negocio.
+\end{itemize}
+
+Por tanto, las unidades principales bajo prueba unitaria son el constructor de \texttt{Estancia}, el método \texttt{calcularCosteTotal} y las validaciones de \texttt{FechaHora}.
+
+\section{Apartado 3: Identificación de Variables}
+\label{sec:apartado3}
+
+Las entradas directas del sistema son los objetos \texttt{entrada} y \texttt{salida} de tipo \texttt{FechaHora}. No obstante, una vez superadas las validaciones de nulidad y orden temporal, la variable relevante que gobierna todas las ramas de tarificación es la diferencia temporal en \texttt{minutos} entre la salida y la entrada (\texttt{Duration.between(...).toMinutes()}), un entero cuyo dominio válido abarca $[0, +\infty)$ y cuyo dominio inválido corresponde a $(-\infty, 0)$.
+
+\section{Apartado 4: Identificación de Valores de Prueba}
+\label{sec:apartado4}
+
+Para diseñar los valores de prueba de forma sistemática se combinan tres técnicas:
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Particiones de equivalencia:} se distinguen la entrada nula (\texttt{null}), estancias cronológicamente inválidas $(-\infty, 0)$, la franja gratuita inicial $[0, 30]$, la franja de tarificación lineal del primer día $(30, 430]$ —ya que a 0,05~\euro{}/min se alcanzan los 20~\euro{} de tope tras 400 minutos facturables, es decir, $30 + 400 = 430$ minutos totales— y la franja sujeta al tope diario $(430, +\infty)$.
+    \item \textbf{Análisis de Valores Límite (AVL):} se seleccionan exactamente los bordes de cambio de comportamiento: \texttt{-1} (mínimo negativo inválido), \texttt{0} y \texttt{1} (inicio de estancia válida), \texttt{30} y \texttt{31} (transición entre tarifa gratuita y primer minuto facturable), y \texttt{430} y \texttt{431} (transición entre tarifa lineal y aplicación del tope máximo de 20~\euro{}).
+    \item \textbf{Conjetura de errores:} se añade un valor de larga duración (\texttt{2000} minutos, superior a 24 horas) para comprobar el cálculo multi-día mediante \texttt{Math.ceil}.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{3.5cm}|p{5.5cm}|l|}
+\hline
+\textbf{Parámetros} & \textbf{Clases de equivalencia} & \textbf{Valores} & \textbf{Total Valores} \\
+\hline
+minutos & null, (-inf,0), [0,30], (30,430], (430,+inf) & Clases de equivalencia: null, -2, 3, 40, 500 Valores límites: -1, 0, 1, 30, 31, 430, 431 Conjetura de errores: 2000 & 13 \\
+\hline
+\end{tabular}
+\caption{Tabla de parámetros}
+\label{tab:parametros}
+\end{table}
+
+\section{Apartado 5: Número de Casos de Prueba}
+\label{sec:apartado5}
+
+Al depender la lógica de tarificación de una única variable derivada (\texttt{minutos}) más la comprobación de nulidad de las referencias, los criterios combinatorios (\textit{Each-Use}, \textit{Pairwise} y \textit{N-wise}) colapsan en el mismo conjunto mínimo de \textbf{13 casos de prueba}, cubriendo todos los valores representativos, límites y de error definidos en el apartado anterior.
+
+\section{Apartado 6: Cobertura de Decisiones}
+\label{sec:apartado6}
+
+Para garantizar una cobertura del 100\,\% de decisiones, cada expresión booleana del constructor y de \texttt{calcularCosteTotal} debe evaluarse al menos una vez a verdadero (\texttt{V}) y otra a falso (\texttt{F}): \texttt{D1} controla las referencias nulas en el constructor, \texttt{D2} verifica que la salida no sea anterior a la entrada, \texttt{D3} separa la franja gratuita de la facturable, y \texttt{D4} determina si se aplica el tope máximo diario. A continuación se detallan sus tablas lógicas y los valores concretos asignados:
+
+% ============ D1: entrada == null || salida == null ============
+\begin{table}[H]
+\centering
+\caption{Tabla lógica D1: \texttt{entrada == null || salida == null}}
+\begin{tabular}{|c|c|c|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{A} & \textbf{B} & \textbf{f} & \textbf{Valores de prueba} \\
+\hline
+entrada, salida & V & V & V & entrada=null, salida=null \\
+entrada, salida & V & F & V & entrada=null, salida=válida \\
+entrada, salida & F & V & V & entrada=válida, salida=null \\
+entrada, salida & F & F & F & entrada=válida, salida=válida \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============ D2: entrada.getFecha().isAfter(salida.getFecha()) ============
+\begin{table}[H]
+\centering
+\caption{Tabla lógica D2: \texttt{entrada.getFecha().isAfter(salida.getFecha())}}
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{A} & \textbf{f} & \textbf{Valores de prueba} \\
+\hline
+entrada, salida & V & V & entrada=10:00, salida=09:00 \\
+entrada, salida & F & F & entrada=09:00, salida=10:00 \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============ D3: minutos <= 30 ============
+\begin{table}[H]
+\centering
+\caption{Tabla lógica D3: \texttt{minutos <= 30}}
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{A} & \textbf{f} & \textbf{Valores de prueba} \\
+\hline
+minutos & V & V & minutos = 20 \\
+minutos & F & F & minutos = 60 \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============ D4: coste > costeMaximo ============
+\begin{table}[H]
+\centering
+\caption{Tabla lógica D4: \texttt{coste > costeMaximo}}
+\begin{tabular}{|c|c|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{A} & \textbf{f} & \textbf{Valores de prueba} \\
+\hline
+minutos & V & V & minutos = 600 (coste 28,5 > tope 20) \\
+minutos & F & F & minutos = 60 (coste 1,5 $\leq$ tope 20) \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Apartado 7: Cobertura MC/DC}
+\label{sec:apartado7}
+
+Para la cobertura MC/DC, en las decisiones simples (D2, D3 y D4) nos basta con probar un caso Verdadero y un caso Falso, igual que en la cobertura de decisiones. Para la decisión compuesta D1 (entrada == null || salida == null), necesitamos demostrar que cada condición cambia el resultado por sí sola. Para ello, elegimos las combinaciones (V, F), (F, V) y (F, F). Con la combinación (V,F) y (F,F) demostramos que la condición A es independiente (al cambiar A de V a F, el resultado pasa de V a F). De forma análoga, con (F,V) y (F,F) demostramos la independencia de la condición B. Por tanto, nuestro conjunto de pruebas para MC/DC se reduce a: entrada nula con salida válida, entrada válida con salida nula, y ambas válidas.
+
+\section{Apartado 8: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
+\label{sec:apartado8}
+
+Debido a la estructura del problema, en el que la lógica depende de una sola variable temporal derivada tras validar las fechas en el constructor, el número de casos de prueba coincide entre estrategias (13 casos principales en \texttt{EstanciaTest}, complementados con pruebas unitarias en \texttt{FechaHoraTest} y \texttt{CalculadoraParkingTest}).
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Resultados de Surefire:} 15 pruebas ejecutadas (13 en \texttt{EstanciaTest}, 1 en \texttt{FechaHoraTest} y 1 en \texttt{CalculadoraParkingTest}), 15 superadas, 0 fallos, 0 errores y 0 omitidas.
+    \item \textbf{Cobertura medida por JaCoCo (\texttt{mvn clean verify}):}
+    \begin{itemize}[itemsep=1pt]
+        \item \texttt{domain.Estancia}: 78/78 instrucciones (100\,\%), 10/10 ramas (100\,\%), 21/21 líneas (100\,\%), 4/4 métodos (100\,\%).
+        \item \texttt{domain.FechaHora}: 19/19 instrucciones (100\,\%), 5/5 líneas (100\,\%), 3/3 métodos (100\,\%).
+        \item \texttt{exceptions.*} (\texttt{InvalidTicketException}, \texttt{InvalidStayPeriodException}): 8/8 instrucciones (100\,\%), 4/4 líneas (100\,\%), 2/2 métodos (100\,\%).
+        \item \texttt{ui.CalculadoraParking}: 57/60 instrucciones (95,0\,\%), 14/15 líneas (93,3\,\%), 2/3 métodos (66,7\,\%).
+        \item \textbf{Total del proyecto:} 162/165 instrucciones (98,2\,\%), 10/10 ramas (100\,\%), 44/45 líneas (97,8\,\%), 11/12 métodos (91,7\,\%).
+    \end{itemize}
+    \item \textbf{Influencia de la implementación en las pruebas:} Al encapsular las comprobaciones de nulidad y de periodo inválido en el constructor de \texttt{Estancia}, los casos de prueba negativos verifican el lanzamiento de las excepciones al instanciar el objeto, mientras que los casos positivos ejercitan \texttt{calcularCosteTotal} asumiendo invariantes válidos.
+\end{itemize}
+
+\section{Uso de Inteligencia Artificial}
+\label{sec:uso-ia}
+
+Durante la resolución del Problema~1 se emplearon herramientas de Inteligencia Artificial bajo un enfoque supervisado (\textit{Man-in-the-Loop}):
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Modelos y herramientas:} \textbf{Antigravity (Gemini 4 Hydrogen)} en el entorno de desarrollo (Sub-equipo~1) y asistentes \textbf{Claude} y \textbf{ChatGPT} (Sub-equipos~2 y~3). Todos ellos son servicios en la nube, sin ejecución ni cuantización local.
+    \item \textbf{Metodología de trabajo:} Para cada tarea se solicitó primero una propuesta para validar su encaje con el enunciado y las suposiciones antes de escribir código o documentación; tras revisar y ajustar los criterios, la IA asistió en la generación y el equipo validó finalmente la compilación, las pruebas y los resultados esperados.
+    \item \textbf{Intervención por paso:}
+    \begin{itemize}[itemsep=1pt]
+        \item \textit{Paso 1 (Implementación en Maven):} Asistencia en la estructura del proyecto, clases de dominio y manejo de excepciones (Antigravity / Gemini 4 Hydrogen), revisada por el equipo.
+        \item \textit{Paso 2 (Diseño de casos de prueba y memoria):} Apoyo en la redacción en \LaTeX{}, estructuración de particiones/valores límite y tablas lógicas (Claude / ChatGPT), con validación humana frente al enunciado.
+        \item \textit{Paso 3 (Tests JUnit y JaCoCo):} Apoyo en la generación de pruebas unitarias parametrizadas y verificación de cobertura (Claude / ChatGPT), validadas mediante \texttt{mvn clean verify}.
+    \end{itemize}
+\end{itemize}
+
+\end{document}
